@@ -54,10 +54,10 @@
 			<button class="filter-btn" data-filter="sampang">Sampang</button>
 			<button class="filter-btn" data-filter="sumenep">Sumenep</button>
 		</div>
-		<div class="menu-grid">
-			<div class="menu-card" data-category="sampang">
+		<div class="card-container">
+			<div class="card" data-category="sampang">
 				<img src="assets/Gambar1.jpg" height="200px">
-				<div class="menu-card-content">
+				<div class="card-body">
 					<h3>Debitur TOHA</h3>
 					<!--<h5>SHM No. 1429</h5>
 					<h5>An. TOHA & ALDI</h5>
@@ -65,7 +65,7 @@
 					<p>Jalan Lon Kebun Ketapang Kab. Sampang Prov. Jawa Timur</p>-->
 					<p>Nilai Agunan</p>
 					<div class="harga">Rp1.916.400.000,-</div><br>
-					<button class="detail-btn" onclick="openModal('Debitur TOHA',  'Rp1.916.400.000,-', 'Jalan Lon Kebun Ketapang Kab. Sampang Prov. Jawa Timur')">Detail Aset</button>
+					<button class="btn-detail" data-modal="modal1">Detail Aset</button>
 				</div>
 			</div>
 			<div class="menu-card" data-category="sampang">
@@ -189,14 +189,22 @@
 	</section>
 
 	<!-- Detail Aset Section -->
-	
+	<div id="modal1" class="modal">
+		<div class="modal-content">
+			<span class="close">&times;</span>
+			<h2>Detail Aset</h2>
+			<p><strong>Debitur:</strong> TOHA</p>
+			<p><strong>Nilai Agunan:</strong> Rp1.916.400.000,-</p>
+			<p><strong>Lokasi:</strong> Kabupaten Sampang, Jawa Timur</p>
+			<img src="assets/Gambar1.jpg" alt="Foto Aset TOHA" style="width: 100%; border-radius: 8px;">
+		</div>
+	</div>
 
 	<!-- Features Section -->
 	<section class="features" id="features">
 		<h2>Katalog Agunan Debitur Extracom</h2>
 		<div class="features-grid">
 			<div class="features-card">
-				<img src="assets/Gambar1.jpg" height="200px">
 				<h3>Pengiriman Cepat & Aman</h3>
 				<p>Pesanan diproses dalam waktu 1-2 hari kerja. Dikemas dengan rapi dan hati-hati agar tiba dalam kondisi sempurna.</p>
 				<button class="features-btn">Detail</button>
@@ -288,7 +296,7 @@
 			<a href="#"><i class="fa-brands fa-x-twitter"></i></a>
 			<a href="#"><i class="fa-brands fa-facebook"></i></a>
 		</div>
-		<div class="copyright">© 2025 Bank Jatim Cabang Sampang. All right reserved.</div>
+		<div class="copyright">© 2025 Bank Jatim Sampang. All right reserved.</div>
 	</footer>
 
 	<!-- Link file js -->

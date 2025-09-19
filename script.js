@@ -21,74 +21,53 @@ filterButtons.forEach(button => {
 	})
 })
 
-// Detail Assets
-const assets = [
-	{
-		title: "Debitur TOHA",
-		desc: "SHM No. 1429, An. TOHA & ALDI, Luas 1699 M², Terletak di Jalan Lon Kebun Ketapang Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp1.916.400.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur ACH FAUZI",
-		desc: "SHM No. 3757, An. ACH FAUZI, Luas 84 M², Terletak di Perum. Permata Selong D-25 RT/RW 005/009 Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp168.960.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur NUR HALIFA",
-		desc: "SHM No. 196 An. SURIYATI, Luas 2450 M², Terletak di Dusun Baru Desa Talango Kec. Talango Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp601.392.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur YUMNA",
-		desc: "SHM No.00039 An. YUMNA, Luas 1545 M², Terletak di Dusun Kendung Barat Desa Pangereman Kec.Ketapang Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp618.000.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur FAUZEH",
-		desc: "SHM No. 00674 An. SYAIFUDDIN, Luas 523 M², Terletak di Dusun Taman Sareh Kec.Camplong Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp335.360.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur MUSRIPAH",
-		desc: "SHM No. 00181 An. MUSRIPAH, Luas 963 M², Terletak di Desa Duwak Buter Kec.Kwanyar Kab. Bangkalan Prov. Jawa Timur", 
-		price: "Rp385.200.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur RISKIYANA",
-		desc: "SHM No. 01039 An. Haji Muhasan, Luas 484 M², Terletak di Desa Polagan Kec. Sampang Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp305.320.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur AHMADUR RIDO",
-		desc: "SHM No. 00924 An. Ahmadur Rido, Luas 1009 M², Terletak di Desa Pangongsean Kec. Torjun Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp403.600.000,-",
-		img: "",
-		schedule: "tgl & jam"
-	},
-	{
-		title: "Debitur KHOLIQ MAWARDI",
-		desc: "SHM No. 04223 An. Demi Fatima, Luas 116 M², Terletak di Perumahan Manggis Square Blok D No.6 Kab. Sampang Prov. Jawa Timur", 
-		price: "Rp407.040.000,-",
-		img: "",
-		schedule: "tgl & jam"
+/*// Detail Asset
+// Ambil elemen
+const modal = document.getElementById("modalAset");
+const btn = document.getElementById("btnDetail");
+const span = document.getElementById("close")[0];
+
+// Saat tombol ditekan --> tampilkan modal
+btn.onclick = function(){
+	modal.style.display = "block";
+}
+
+// Saat klik X --> tutup modal
+span.onclick = function(){
+	modal.style.display = "none";
+}
+
+// Saat klik luar modal --> tutup modal
+window.onclick = function(event){
+	if (event.target == modal){
+		modal.style.display = "none";
 	}
-];
+}*/
 
 
+//Buka modal sesuai tombol
+document.querySelectorAll(".detail-btn").forEach(btn => {
+	btn.addEventListener("click", () => {
+		let modalId = btn.getAttribute("data-modal");
+		document.getElementById(modalId.style.display) = "block";
+	});
+});
+
+//Tutup modal saat klik X
+document.querySelectorAll(".close").forEach(closeBtn => {
+	closeBtn.addEventListener("click", () => {
+		closeBtn.parentElement.parentElement.style.display = "none";
+	});
+});
+
+//Tutup modal saat klik keluar
+window.addEventListener("click", (e) => {
+	document.querySelectorAll(".modal").forEach(modal => {
+		if (e.target == modal){
+			modal.style.display = "none";
+		}
+	});
+});
 
 // Smooth scroll behavior
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
